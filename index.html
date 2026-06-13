@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JCA Cube Association</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-a: #07111a;
+        --bg-b: #0b1d2c;
+        --bg-c: #18163a;
+        --text: #f8fbff;
+        --muted: #c5d6eb;
+        --line: rgba(255, 255, 255, 0.12);
+        --panel: rgba(11, 24, 36, 0.82);
+        --panel-strong: rgba(16, 30, 46, 0.94);
+        --card: rgba(20, 34, 52, 0.88);
+        --pink: #ff73c9;
+        --sky: #7cb6ff;
+        --cyan: #6ee7ff;
+        --lime: #d7ff73;
+        --peach: #ffb76d;
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+        --radius-xl: 36px;
+        --radius-lg: 26px;
+        --radius-md: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--text);
+        font-family: "Nunito", sans-serif;
+        background:
+          radial-gradient(circle at 15% 20%, rgba(255, 115, 201, 0.3), transparent 22%),
+          radial-gradient(circle at 86% 11%, rgba(110, 231, 255, 0.28), transparent 23%),
+          radial-gradient(circle at 78% 75%, rgba(124, 182, 255, 0.16), transparent 20%),
+          linear-gradient(160deg, var(--bg-a) 0%, var(--bg-b) 45%, var(--bg-c) 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+          linear-gradient(135deg, transparent 0 74%, rgba(255, 255, 255, 0.04) 74% 78%, transparent 78% 100%);
+        background-size: 34px 34px, 420px 420px;
+        opacity: 0.32;
+        z-index: -1;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .shell {
+        width: min(1180px, calc(100vw - 32px));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 10px;
+        z-index: 30;
+        padding: 16px 0;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 14px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(7, 19, 29, 0.74);
+        backdrop-filter: blur(18px);
+        box-shadow: var(--shadow);
+      }
+
+      .brand,
+      .nav-actions,
+      .hero-actions,
+      .hero-trust,
+      .carousel-controls,
+      .member-actions,
+      .newsletter-form {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-shrink: 0;
+      }
+
+      .brand-mark {
+        width: 54px;
+        height: 54px;
+        border-radius: 18px;
+        background: linear-gradient(145deg, var(--pink), var(--sky));
+        position: relative;
+        box-shadow: 0 16px 30px rgba(255, 115, 201, 0.26);
+      }
+
+      .brand-mark::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 16px;
+        height: 16px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 16px 0 0 rgba(255, 255, 255, 0.9), 0 16px 0 rgba(255, 255, 255, 0.84), 16px 16px 0 rgba(255, 255, 255, 0.78);
+      }
+
+      .brand-copy strong,
+      h1,
+      h2,
+      h3,
+      .eyebrow,
+      .pill,
+      .nav-links a,
+      .cta,
+      .ghost,
+      .slide-title,
+      .carousel-btn,
+      .stat strong,
+      .feature-number,
+      .referral-bubble,
+      .submit-btn,
+      .tab-btn {
+        font-family: "Fredoka", sans-serif;
+      }
+
+      .brand-copy strong {
+        display: flex;
+        font-size: 1.16rem;
+      }
+
+      .brand-copy span {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: var(--muted);
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .cta,
+      .ghost,
+      .carousel-btn,
+      .slide-dot,
+      .mini-btn,
+      .tab-btn,
+      .submit-btn,
+      .close-btn,
+      .referral-bubble {
+        border: 0;
+        cursor: pointer;
+        transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+      }
+
+      .cta:hover,
+      .ghost:hover,
+      .carousel-btn:hover,
+      .mini-btn:hover,
+      .tab-btn:hover,
+      .submit-btn:hover,
+      .referral-bubble:hover {
+        transform: translateY(-2px);
+      }
+
+      .cta,
+      .submit-btn {
+        padding: 14px 24px;
+        border-radius: 999px;
+        color: #0f1b2b;
+        background: linear-gradient(135deg, var(--lime), #9effd3);
+        box-shadow: 0 16px 28px rgba(163, 255, 186, 0.25);
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .ghost {
+        padding: 14px 22px;
+        border-radius: 999px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-weight: 700;
+      }
+
+      main {
+        padding-bottom: 64px;
+      }
+
+      section {
+        padding: 34px 0;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 0.93fr 1.07fr;
+        gap: 30px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #daf6ff;
+        font-size: 0.92rem;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 6vw, 5.9rem);
+        line-height: 0.93;
+        margin: 18px 0;
+        max-width: 8.5ch;
+      }
+
+      h2.section-title {
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        margin: 0 0 12px;
+      }
+
+      .hero-copy,
+      .section-copy,
+      .card p,
+      .about-grid p,
+      .stat span,
+      .dashboard-card p,
+      .newsletter p,
+      .referral-panel p,
+      .footer-note,
+      .footer-links {
+        color: var(--muted);
+        line-height: 1.72;
+      }
+
+      .pill {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+      }
+
+      .carousel {
+        position: relative;
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--line);
+        background:
+          linear-gradient(140deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)),
+          rgba(11, 24, 36, 0.72);
+        backdrop-filter: blur(18px);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .slides {
+        position: relative;
+        min-height: 570px;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 20px;
+        padding: 26px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate3d(32px, 0, 0) scale(0.985);
+        transition:
+          opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+          transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+      }
+
+      .slide.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate3d(0, 0, 0) scale(1);
+        z-index: 2;
+      }
+
+      .slide.is-before {
+        transform: translate3d(-32px, 0, 0) scale(0.985);
+      }
+
+      .slide.is-after {
+        transform: translate3d(32px, 0, 0) scale(0.985);
+      }
+
+      .slide-theme-event {
+        background:
+          linear-gradient(160deg, rgba(255, 115, 201, 0.12), rgba(124, 182, 255, 0.08)),
+          transparent;
+      }
+
+      .slide-theme-child {
+        background:
+          linear-gradient(160deg, rgba(110, 231, 255, 0.12), rgba(124, 182, 255, 0.08)),
+          transparent;
+      }
+
+      .slide-theme-mentor {
+        background:
+          linear-gradient(160deg, rgba(255, 183, 109, 0.14), rgba(255, 115, 201, 0.08)),
+          transparent;
+      }
+
+      .slide-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 999px;
+        background: rgba(10, 18, 32, 0.52);
+      }
+
+      .media-box {
+        border-radius: 30px;
+        min-height: 270px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent),
+          rgba(8, 16, 28, 0.56);
+      }
+
+      .media-box.event::before,
+      .media-box.child::before,
+      .media-box.mentor::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+
+      .media-box.event::before {
+        background:
+          radial-gradient(circle at 20% 24%, rgba(255, 217, 61, 0.95) 0 10%, transparent 11%),
+          radial-gradient(circle at 33% 36%, rgba(255, 107, 107, 0.95) 0 8%, transparent 9%),
+          radial-gradient(circle at 48% 22%, rgba(107, 255, 184, 0.95) 0 9%, transparent 10%),
+          linear-gradient(135deg, rgba(255, 115, 201, 0.5), rgba(124, 182, 255, 0.36));
+      }
+
+      .media-box.child::before {
+        background:
+          radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.18) 0 18%, transparent 19%),
+          radial-gradient(circle at 70% 38%, rgba(255, 255, 255, 0.12) 0 14%, transparent 15%),
+          linear-gradient(140deg, rgba(110, 231, 255, 0.38), rgba(124, 182, 255, 0.2));
+      }
+
+      .media-box.mentor::before {
+        background:
+          linear-gradient(140deg, rgba(255, 183, 109, 0.4), rgba(255, 115, 201, 0.14)),
+          radial-gradient(circle at 68% 25%, rgba(255, 255, 255, 0.15) 0 15%, transparent 16%);
+      }
+
+      .media-people {
+        position: absolute;
+        inset: auto 18px 18px 18px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .person-card {
+        padding: 16px;
+        border-radius: 24px;
+        background: rgba(8, 16, 28, 0.58);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        min-height: 116px;
+      }
+
+      .avatar {
+        width: 54px;
+        height: 54px;
+        border-radius: 18px;
+        margin-bottom: 12px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(124, 182, 255, 0.55));
+      }
+
+      .slide-title {
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+        margin: 0 0 10px;
+      }
+
+      .slide-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .carousel-controls {
+        justify-content: space-between;
+        padding: 0 26px 24px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .slide {
+          transition: none;
+          transform: none;
+        }
+
+        html {
+          scroll-behavior: manual;
+        }
+      }
+
+      .carousel-nav {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .carousel-btn,
+      .slide-dot {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .slide-dot {
+        width: 12px;
+        height: 12px;
+        padding: 0;
+      }
+
+      .slide-dot.active {
+        background: var(--cyan);
+        transform: scale(1.15);
+      }
+
+      .about-grid,
+      .stats-grid,
+      .feature-grid,
+      .dashboard-grid,
+      .resource-grid,
+      .footer-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .about-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: stretch;
+      }
+
+      .about-panel,
+      .card,
+      .member-zone,
+      .resource,
+      .newsletter,
+      .footer-grid,
+      .referral-panel,
+      .overlay-card {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+
+      .about-panel {
+        padding: 28px;
+        background:
+          linear-gradient(180deg, rgba(124, 182, 255, 0.12), transparent),
+          var(--panel-strong);
+      }
+
+      .about-visual {
+        padding: 28px;
+        background:
+          linear-gradient(145deg, rgba(255, 115, 201, 0.14), rgba(110, 231, 255, 0.1)),
+          rgba(19, 31, 48, 0.92);
+      }
+
+      .story-ribbon {
+        display: grid;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .story-item {
+        padding: 16px 18px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: 24px;
+      }
+
+      .stat {
+        padding: 22px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: rgba(21, 35, 53, 0.88);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 2rem;
+        margin-bottom: 8px;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: 24px;
+      }
+
+      .card {
+        padding: 24px;
+        background: var(--card);
+      }
+
+      .feature-number {
+        display: inline-flex;
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+        background: linear-gradient(135deg, var(--pink), var(--sky));
+      }
+
+      .mini-btn {
+        margin-top: 16px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        color: #11223a;
+        background: linear-gradient(135deg, var(--sky), #c2e2ff);
+        font-weight: 800;
+      }
+
+      .member-zone {
+        padding: 30px;
+        background:
+          linear-gradient(135deg, rgba(124, 182, 255, 0.16), rgba(255, 115, 201, 0.1)),
+          rgba(8, 18, 31, 0.88);
+      }
+
+      .member-header,
+      .footer-brand {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .user-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.09);
+      }
+
+      .user-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--lime);
+        box-shadow: 0 0 14px rgba(213, 255, 114, 0.8);
+      }
+
+      .tab-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 18px 0;
+      }
+
+      .tab-btn {
+        padding: 12px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-weight: 700;
+      }
+
+      .tab-btn.active {
+        background: linear-gradient(135deg, var(--pink), var(--sky));
+        color: #091421;
+      }
+
+      .tab-panel {
+        display: none;
+      }
+
+      .tab-panel.active {
+        display: block;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .dashboard-card {
+        padding: 18px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .dashboard-card strong,
+      .resource strong {
+        display: block;
+        margin-bottom: 8px;
+        font-family: "Fredoka", sans-serif;
+        font-size: 1.2rem;
+      }
+
+      .resource-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 24px;
+      }
+
+      .resource {
+        padding: 24px;
+        background: var(--panel-strong);
+      }
+
+      .newsletter {
+        margin-top: 24px;
+        padding: 28px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+        align-items: center;
+        background:
+          linear-gradient(90deg, rgba(110, 231, 255, 0.12), rgba(255, 115, 201, 0.14)),
+          rgba(16, 31, 47, 0.96);
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.2fr 1fr 1fr 1fr;
+        padding: 28px;
+        background:
+          linear-gradient(145deg, rgba(110, 231, 255, 0.16), rgba(255, 115, 201, 0.14)),
+          rgba(8, 18, 31, 0.9);
+      }
+
+      .footer-links {
+        display: grid;
+        gap: 10px;
+      }
+
+      .footer-note {
+        text-align: center;
+        margin-top: 18px;
+      }
+
+      .referral-launch {
+        position: fixed;
+        left: 18px;
+        bottom: 18px;
+        z-index: 35;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(24px);
+        transition: opacity 260ms ease, transform 260ms ease;
+      }
+
+      .referral-launch.visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .referral-bubble {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, var(--peach), var(--pink));
+        color: #141b2e;
+        font-weight: 700;
+        box-shadow: 0 16px 30px rgba(255, 115, 201, 0.28);
+      }
+
+      .gift {
+        width: 38px;
+        height: 38px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.46);
+      }
+
+      .referral-overlay {
+        position: fixed;
+        inset: 0;
+        display: none;
+        place-items: center;
+        background: rgba(2, 8, 15, 0.72);
+        backdrop-filter: blur(10px);
+        z-index: 40;
+        padding: 18px;
+      }
+
+      .referral-overlay.open {
+        display: grid;
+      }
+
+      .overlay-card {
+        width: min(560px, 100%);
+        padding: 28px;
+        background:
+          linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)),
+          rgba(10, 21, 35, 0.96);
+      }
+
+      .overlay-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .close-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+      }
+
+      .form-grid {
+        display: grid;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .status {
+        min-height: 1.4em;
+        color: #bdfec7;
+      }
+
+      @media (max-width: 1080px) {
+        .hero,
+        .about-grid,
+        .newsletter,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .feature-grid,
+        .stats-grid,
+        .dashboard-grid,
+        .resource-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 860px) {
+        .nav {
+          border-radius: 28px;
+          align-items: flex-start;
+          flex-wrap: wrap;
+        }
+
+        .menu-toggle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 12px 16px;
+          border-radius: 999px;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          background: rgba(255, 255, 255, 0.07);
+          color: #fff;
+        }
+
+        .nav-links {
+          width: 100%;
+          display: none;
+          flex-direction: column;
+          align-items: flex-start;
+          padding-top: 8px;
+        }
+
+        .nav-links.open {
+          display: flex;
+        }
+
+        .feature-grid,
+        .stats-grid,
+        .dashboard-grid,
+        .resource-grid,
+        .form-row,
+        .media-people {
+          grid-template-columns: 1fr;
+        }
+
+        .member-header,
+        .footer-brand,
+        .slide-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .shell {
+          width: min(100vw - 20px, 1180px);
+        }
+
+        .brand-copy span {
+          display: none;
+        }
+
+        .hero-actions,
+        .hero-trust,
+        .member-actions,
+        .newsletter-form {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .cta,
+        .ghost,
+        .submit-btn,
+        .mini-btn {
+          width: 100%;
+          text-align: center;
+        }
+ 
+        .slides {
+          min-height: 640px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell">
+        <nav class="nav">
+          <a class="brand" href="#top" aria-label="JCA Cube Association home">
+            <div class="brand-mark" aria-hidden="true"></div>
+            <div class="brand-copy">
+              <strong>Junior Cube Association</strong>
+              <span>Play smart. Learn fast. Grow confidently.</span>
+            </div>
+            </a>
+
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">
+            Menu
+          </button>
+
+            <div class="nav-links" id="navLinks">
+              <a href="#about">About Us</a>
+              <a href="#programs">JCA Events</a>
+              <a href="#members">Member Dashboard</a>
+              <a href="#resources">Resources & Guidelines</a>
+              <a href="about_jca.html">Brand Story</a>
+              <a href="#contact">Contact</a>
+            </div>
+
+          <div class="nav-actions">
+            <a class="ghost" href="sign.html">Login</a>
+          </div>
+          <div>
+            <button class="cta" id="openLogin" type="button">Sign In</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section>
+        <div class="shell hero">
+          <div>
+            <span class="eyebrow">A brighter home for competitions, mentoring, and parent confidence</span>
+            <h1>Bright for kids. Trusted by parents.</h1>
+            <p class="hero-copy">
+              JCA brings events, child stories, mentor moments, and family guidance into one lively experience.
+            </p>
+
+            <div class="hero-actions">
+              <a class="cta" href="sign.html">JCA ID</a>
+              <a class="ghost" href="#about"><b>About JCA</b></a>
+              <a class="pill" href="#programs"><b>Challenges and championships</b></a>
+              <a class="pill" href="#members"><b>Member Dashboard</b></a>
+              <a class="pill" href="#resources"><b>Easy family login and support</b></a>
+            </div>
+          </div>
+
+          <div class="carousel">
+            <div class="slides" id="slides">
+              <article class="slide slide-theme-event active" data-slide="0">
+                <div class="slide-top">
+                  <span class="tag">Hero Story 01</span>
+                  <span class="tag">Event highlight</span>
+                </div>
+                <div>
+                <div class="media-box event"></div>
+                  <div class="media-people">
+              </div>
+            </div>
+            <div class="slide-bottom">
+              <div>
+                    <h2 class="slide-title">Opens with current/upcoming event</h2>
+                    <p class="section-copy">This first slide is perfect for the live challenge, a big registration window, or a championship push.</p>
+              </div>
+              </article>
+
+              <article class="slide slide-theme-child" data-slide="1">
+                <div class="slide-top">
+                  <span class="tag">Hero Story 02</span>
+                  <span class="tag">Child spotlight</span>
+                </div>
+                <div>
+                  <div class="media-box child"></div>
+                  <div class="media-people">
+                  </div>
+                </div>
+                <div class="slide-bottom">
+                  <div>
+                    <h2 class="slide-title">Let one child’s progress light up the whole homepage</h2>
+                    <p class="section-copy">This keeps the experience warm, emotional, and inspiring instead of feeling like a static event board.</p>
+                </div>
+              </article>
+
+              <article class="slide slide-theme-mentor" data-slide="2">
+                <div class="slide-top">
+                  <span class="tag">Hero Story 03</span>
+                  <span class="tag">Get JCA ID</span>
+                </div>
+                <div>
+                  <div class="media-box mentor"></div>
+                  <div class="media-people">
+                  </div>
+                </div>
+                <div class="slide-bottom">
+                  <div>
+                    <h2 class="slide-title">Help your child compete and rank globally.</h2>
+                    <p class="section-copy">This hero section highlights will have buttons that leads to registration links, details about the JCI ID, etc. </p>
+              </article>
+            </div>
+
+            <div class="carousel-controls">
+              <div class="carousel-nav">
+                <button class="carousel-btn" id="prevSlide" type="button" aria-label="Previous slide">←</button>
+                <button class="carousel-btn" id="nextSlide" type="button" aria-label="Next slide">→</button>
+              </div>
+
+              <div class="carousel-nav" id="slideDots" aria-label="Hero slide indicators">
+                <button class="slide-dot active" type="button" data-dot="0" aria-label="Go to slide 1"></button>
+                <button class="slide-dot" type="button" data-dot="1" aria-label="Go to slide 2"></button>
+                <button class="slide-dot" type="button" data-dot="2" aria-label="Go to slide 3"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="whatsapp">
+        <div>
+        <a href="https://wa.me/911234567890" class="whatsapp-btn">💬</a>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="shell">
+          <div class="about-grid">
+            <article class="about-panel">
+              <span class="eyebrow">About Us</span>
+              <h2 class="section-title">Igniting potential. Shaping what comes next.</h2>
+              <p>
+                We build platforms where young talent shines, mentors lead with purpose, and champions are made with consistency. JCA is built to make cubing feel exciting for children and reassuringly clear for parents at the same time. Giving a fair trusted platform.
+              </p>
+              <div class="story-ribbon">
+                <div class="story-item"><strong>Mission:</strong> To open meaningful opportunities for childrenthrough competitions, workshops, and challenges that turn curiosity into visible excellence.</div>
+                <div class="story-item"><strong>Vision:</strong> To shape a global ecosystem where every child’s potential can be recognized, nurtured, and celebrated.</div>
+                <div class="story-item"><strong>Why it matters:</strong> Children need momentum, parents need clarity, and communities need a platform that connects both.</div>
+            </article>
+
+            <article class="about-visual">
+              <span class="eyebrow">What makes this work</span>
+              <div class="story-ribbon">
+                <div class="story-item">
+                  <strong>Kid appeal</strong>
+                  <p>Healthy competition, spotlight stories, and challenge-led motivation that keeps the energy high.</p>
+                </div>
+                <div class="story-item">
+                  <strong>Parent trust</strong>
+                  <p>Clear navigation across the platform, structured programs, visual guides, and easy support information.</p>
+                </div>
+                <div class="story-item">
+                  <strong>Recognition & Achievement</strong>
+                  <p>Platforms for showcasing talents, celebrating milestones, and building confidence.</p>
+                </div>
+                <div class="story-item">
+                  <strong>Community growth</strong>
+                  <p>Room for mentors, schools, championships, and referrals without clutter or confusion.</p>
+                </div>
+              </div>
+              <div class="hero-actions" style="margin-top: 20px;">
+                <a class="ghost" href="about_jca.html">Open Full About Page</a>
+              </div>
+            </article>
+          </div>
+      </section>
+
+      <section id="programs">
+        <div class="shell">
+          <h2 class="section-title">Our Programs</h2>
+          <p class="section-copy">
+            This section showcases our championship, challenges, workshop, and record attempt programs.
+          </p>
+
+          <div class="feature-grid">
+            <article class="card">
+              <div class="feature-number">01</div>
+              <h3>Championship</h3>
+              <p>Register for major competitions with family-friendly event details and a clear next step.</p>
+              <button class="mini-btn" type="button">Register Now</button>
+            </article>
+            <article class="card">
+              <div class="feature-number">02</div>
+              <h3>Challenges</h3>
+              <p>Enter bi-weekly or themed cubing challenges that keep children motivated between big events.</p>
+              <button class="mini-btn" type="button">Join Challenge</button>
+            </article>
+            <article class="card">
+              <div class="feature-number">03</div>
+              <h3>Workshop</h3>
+              <p>Attend guided sessions focused on solving improvement, confidence, and competition readiness.</p>
+              <button class="mini-btn" type="button">Book Workshop</button>
+            </article>
+            <article class="card">
+              <div class="feature-number">04</div>
+              <h3>Record Attempt</h3>
+              <p>add content later</p>
+              <button class="mini-btn" type="button">View Attempt</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="members">
+        <div class="shell">
+          <div class="member-zone">
+            <div class="member-header">
+              <div>
+                <span class="eyebrow">Login and user section</span>
+                <h2 class="section-title">Member Dashboard</h2>
+                <p class="section-copy" id="memberIntro">
+                  Sign in to unlock your child's dashboard, challenge schedule & reminders.
+                </p>
+              </div>
+              <div class="user-chip">
+                <span class="user-dot" aria-hidden="true"></span>
+                <span id="userState">Guest mode</span>
+              </div>
+            </div>
+
+            <div class="tab-row">
+              <button class="tab-btn active" type="button" data-tab="dashboard">JCA Global Profile</button>
+              <button class="tab-btn" type="button" data-tab="events">Check Global Ranking</button>
+              <button class="tab-btn" type="button" data-tab="parents-tab">Policies & Administration</button>
+            </div>
+
+            <div class="tab-panel active" id="dashboard">
+              <div class="dashboard-grid">
+                <article class="dashboard-card">
+                  <strong id="greetingName">Official Cubing Identity</strong>
+                  <p>A unique profile that tracks your child's rankings, achievements, and championship journey.</p>
+                </article>
+                <article class="dashboard-card">
+                  <strong>Compete & Get Ranked</strong>
+                  <p>Participate in JCA championships and earn your place on the leaderboard.</p>
+                </article>
+                <article class="dashboard-card">
+                  <strong>One Profile, Every Competition</strong>
+                  <p id="profileStatus">A centralized record of your child's performance and growth within JCA.</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="events">
+              <div class="dashboard-grid">
+                <article class="dashboard-card">
+                  <strong>Linked to the Global ranking dashboard with few pointers</strong>
+                  <p>View your child's performance across all JCA events in one place.</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="parents-tab">
+              <div class="dashboard-grid">
+                <article class="dashboard-card">
+                  <strong>Fair Play Guidelines</strong>
+                  <p>https://jcacompetitions.com/#flipbook-df_1366/1/ (can be linked to open flipbooks redirecting the user to the pdf)</p>
+                </article>
+                <article class="dashboard-card">
+                  <strong>Online Guidelines</strong>
+                  <p>https://jcacompetitions.com/#flipbook-df_1362/1/(same as above)</p>
+                </article>
+                <article class="dashboard-card">
+                  <strong>Offline Guidelines</strong>
+                  <p>https://jcacompetitions.com/#flipbook-df_2014/1/(same as above)</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="member-actions">
+              <button class="cta" type="button" id="memberLogin">Sign In to access your account</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="resources">
+        <div class="shell">
+          <h2 class="section-title">Highlights</h2>
+          <p class="section-copy">
+            A highlight reel of child and mentor stories, upcoming events, and easy access to family resources. This section is designed to keep the community connected and informed with engaging content and quick links to important information.
+          </p>
+
+          <div class="resource-grid">
+            <article class="resource">
+              <strong>Cuber Spotlight</strong>
+              <p>Showcasing the remarkable talent and achievements of our speedcubing community. (can link videos/reels of parents & kids interviews)<p>
+            </article>
+            <article class="resource">
+              <strong>Associate Mentorship</strong>
+              <p>Inspire Young Minds – Be an Associate Mentor with JCA. (leads to a mentorship application form)</p>
+            </article>
+            <article class="resource">
+              <strong>Events</strong>
+              <p>Discover upcoming competitions and events in your area. (leads to event details and past ones are archived and visible!) </p>
+            </article>
+          </div>
+
+          <div class="newsletter">
+            <div>
+              <h1>Newsletter</h1>
+              <h4><strong>Stay in the loop</strong></h4>
+              <p>Subscribe for competition reminders, workshop openings, and family-friendly cubing updates.</p>
+            </div>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Parent email address" aria-label="Parent email address" />
+              <button class="cta" type="button">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="shell">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <div class="brand">
+                <div class="brand-mark" aria-hidden="true"></div>
+                <div class="brand-copy">
+                  <strong>Junior Cube Association</strong>
+                  <span>Cubing home for young learners</span>
+                </div>
+              </div>
+            </div>
+            <p class="footer-note">The World’s Most Trusted Platform for Young Cubers</p>
+          </div>
+
+          <div>
+            <h3>Explore</h3>
+            <div class="footer-links">
+              <a href="#about">About Us</a>
+              <a href="#programs">Programs</a>
+              <a href="#members">Member Zone</a>
+              <a href="about_jca.html">Full Brand Story</a>
+            </div>
+          </div>
+
+          <div>
+            <h3>For Parents</h3>
+            <div class="footer-links">
+              <a href="#members">Family login</a>
+              <a href="privacypolicy.html">Privacy Policy</a>
+              <a href="termsofuse.html">Terms of Use</a>
+
+            </div>
+          </div>
+
+          <div>
+            <h3>Contact</h3>
+            <div class="footer-links">
+              <span>+91 93261 69864</span>
+              <span>juniorcubeassociation@gmail.com</span>
+              <span>Instagram & other platforms can be added</span>
+              <span>Online and in-person support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="referral-launch" id="referralLaunch">
+      <button class="referral-bubble" id="openReferral" type="button">
+        <span class="gift" aria-hidden="true">🎁</span>
+        <span>Refer a friend and unlock rewards</span>
+      </button>
+    </div>
+
+    <div class="referral-overlay" id="loginModal" aria-hidden="true">
+      <div class="overlay-card">
+        <div class="overlay-head">
+          <div>
+            <span class="eyebrow">Member access</span>
+            <h3>Sign in to your family dashboard</h3>
+            <p class="section-copy">This static demo stores the info locally.</p>
+          </div>
+          <button class="close-btn" id="closeLoginModal" type="button" aria-label="Close login form">✕</button>
+        </div>
+
+        <form class="form-grid" id="loginForm">
+          <div class="form-row">
+            <label>
+              <span>Parent name</span>
+              <input id="parentName" name="parentName" type="text" placeholder="Aisha Sharma" required />
+            </label>
+            <label>
+              <span>Child name</span>
+              <input id="childName" name="childName" type="text" placeholder="Vihaan" required />
+            </label>
+          </div>
+          <label>
+            <span>Email</span>
+            <input id="email" name="email" type="email" placeholder="family@email.com" required />
+          </label>
+          <label>
+            <span>Program interest</span>
+            <select id="interest" name="interest">
+              <option value="Challenge Series">Challenge Series</option>
+              <option value="Workshop Track">Workshop Track</option>
+              <option value="Mentor Support">Mentor Support</option>
+            </select>
+          </label>
+          <button class="submit-btn" type="submit">Save and Enter</button>
+          <p class="status" id="loginStatus"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="referral-overlay" id="referralModal" aria-hidden="true">
+      <div class="overlay-card referral-panel">
+        <div class="overlay-head">
+          <div>
+            <span class="eyebrow">Referral rewards</span>
+            <h3>Invite another cubing family</h3>
+            <p>
+              When families refer a friend, you can reward them with workshop credits, priority updates, or challenge badges. This popup stays inside the site exactly as requested.
+            </p>
+          </div>
+          <button class="close-btn" id="closeReferralModal" type="button" aria-label="Close referral form">✕</button>
+        </div>
+
+        <form class="form-grid" id="referralForm">
+          <div class="form-row">
+            <label>
+              <span>Your JCA ID</span>
+              <input type="text" placeholder="Cxxxxxxx" required />
+            </label>
+            <label>
+              <span>Friend's name</span>
+              <input type="text" placeholder="Friend's name" required />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              <span>Your email</span>
+              <input type="email" placeholder="you@email.com" required />
+            </label>
+            <label>
+              <span>Friend's email</span>
+              <input type="email" placeholder="friend@email.com" required />
+            </label>
+          </div>
+          <button class="submit-btn" type="submit">Send Referral</button>
+          <p class="status" id="referralStatus"></p>
+          <label>
+            <input type="checkbox" required />
+            I confirm that I have permission to share my friend's email and that they are aware of this referral.
+          </label>
+        </form>
+      </div>
+    </div>
+
+    <script>
+       const navLinks = document.getElementById("navLinks");
+
+const menuToggle = document.getElementById("menuToggle");
+
+const carousel = document.querySelector(".carousel");
+
+const slides = Array.from(document.querySelectorAll(".slide"));
+
+const dots = Array.from(document.querySelectorAll(".slide-dot"));
+
+const prevSlideButton = document.getElementById("prevSlide");
+
+const nextSlideButton = document.getElementById("nextSlide");
+
+const loginModal = document.getElementById("loginModal");
+
+const referralModal = document.getElementById("referralModal");
+
+const openLoginButtons = [
+
+  document.getElementById("openLogin"),
+
+  document.getElementById("memberLogin"),
+
+];
+
+const closeLoginModal = document.getElementById("closeLoginModal");
+
+const loginForm = document.getElementById("loginForm");
+
+const loginStatus = document.getElementById("loginStatus");
+
+const userState = document.getElementById("userState");
+
+const greetingName = document.getElementById("greetingName");
+
+const profileStatus = document.getElementById("profileStatus");
+
+const memberIntro = document.getElementById("memberIntro");
+
+const logoutBtn = document.getElementById("logoutBtn"); // This is null, which is fine now!
+
+const tabs = document.querySelectorAll(".tab-btn");
+
+const panels = document.querySelectorAll(".tab-panel");
+
+const referralLaunch = document.getElementById("referralLaunch");
+
+const openReferral = document.getElementById("openReferral");
+
+const closeReferralModal = document.getElementById("closeReferralModal");
+
+const referralForm = document.getElementById("referralForm");
+
+const referralStatus = document.getElementById("referralStatus");
+
+const storageKey = "jca-family-member";
+
+let currentSlide = 0;
+
+let slideTimer = null;
+
+let lastDirection = 1;
+
+
+
+function setModal(modal, open) {
+
+  modal.classList.toggle("open", open);
+
+  modal.setAttribute("aria-hidden", String(!open));
+
+}
+
+
+
+function showSlide(index, force = false) {
+
+  const normalizedIndex = (index + slides.length) % slides.length;
+
+  const previousSlide = currentSlide;
+
+
+
+  if (!force && normalizedIndex === previousSlide) {
+
+    return;
+
+  }
+
+
+
+  const movingForward =
+
+    normalizedIndex > previousSlide ||
+
+    (previousSlide === slides.length - 1 && normalizedIndex === 0);
+
+
+
+  lastDirection = movingForward ? 1 : -1;
+
+  currentSlide = normalizedIndex;
+
+
+
+  slides.forEach((slide, slideIndex) => {
+
+    slide.classList.toggle("active", slideIndex === currentSlide);
+
+    slide.classList.remove("is-before", "is-after");
+
+
+
+    if (slideIndex === currentSlide) {
+
+      return;
+
+    }
+
+
+
+    if (slideIndex < currentSlide) {
+
+      slide.classList.add("is-before");
+
+    } else {
+
+      slide.classList.add("is-after");
+
+    }
+
+  });
+
+
+
+  if (lastDirection === 1) {
+
+    slides[previousSlide]?.classList.add("is-before");
+
+    slides[previousSlide]?.classList.remove("is-after");
+
+  } else {
+
+    slides[previousSlide]?.classList.add("is-after");
+
+    slides[previousSlide]?.classList.remove("is-before");
+
+  }
+
+
+
+  dots.forEach((dot, dotIndex) => {
+
+    dot.classList.toggle("active", dotIndex === currentSlide);
+
+  });
+
+}
+
+
+
+function restartSlides() {
+
+  window.clearInterval(slideTimer);
+
+  slideTimer = window.setInterval(() => {
+
+    showSlide(currentSlide + 1);
+
+  }, 4500);
+
+}
+
+
+
+function stopSlides() {
+
+  window.clearInterval(slideTimer);
+
+  slideTimer = null;
+
+}
+
+
+
+function loadMember() {
+
+  const raw = localStorage.getItem(storageKey);
+
+  if (!raw) {
+
+    userState.textContent = "Guest mode";
+
+    greetingName.textContent = "Hi, Cubing Family";
+
+    profileStatus.textContent = "Create a login to save member details and child preferences locally.";
+
+    memberIntro.textContent = "Sign in to unlock your child dashboard, challenge schedule, family reminders, and ranking shortcuts.";
+
+    return;
+
+  }
+
+
+
+  const member = JSON.parse(raw);
+
+  userState.textContent = member.parentName + " family";
+
+  greetingName.textContent = "Welcome, " + member.childName;
+
+  profileStatus.textContent = member.interest + " selected for " + member.childName + ". Parent email: " + member.email;
+
+  memberIntro.textContent = "Logged in as " + member.parentName + ". Your family dashboard is ready with quick access to events and parent notes.";
+
+}
+
+
+
+menuToggle.addEventListener("click", () => {
+
+  const isOpen = navLinks.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+});
+
+
+
+prevSlideButton.addEventListener("click", () => {
+
+  showSlide(currentSlide - 1);
+
+  restartSlides();
+
+});
+
+
+
+nextSlideButton.addEventListener("click", () => {
+
+  showSlide(currentSlide + 1);
+
+  restartSlides();
+
+});
+
+
+
+dots.forEach((dot) => {
+
+  dot.addEventListener("click", () => {
+
+    showSlide(Number(dot.dataset.dot));
+
+    restartSlides();
+
+  });
+
+});
+
+
+
+carousel.addEventListener("mouseenter", stopSlides);
+
+carousel.addEventListener("mouseleave", restartSlides);
+
+carousel.addEventListener("focusin", stopSlides);
+
+carousel.addEventListener("focusout", (event) => {
+
+  if (!carousel.contains(event.relatedTarget)) {
+
+    restartSlides();
+
+  }
+
+});
+
+
+
+openLoginButtons.forEach((button) => {
+
+  button.addEventListener("click", () => {
+
+    setModal(loginModal, true);
+
+  });
+
+});
+
+
+
+closeLoginModal.addEventListener("click", () => setModal(loginModal, false));
+
+closeReferralModal.addEventListener("click", () => setModal(referralModal, false));
+
+
+
+loginModal.addEventListener("click", (event) => {
+
+  if (event.target === loginModal) {
+
+    setModal(loginModal, false);
+
+  }
+
+});
+
+
+
+referralModal.addEventListener("click", (event) => {
+
+  if (event.target === referralModal) {
+
+    setModal(referralModal, false);
+
+  }
+
+});
+
+
+
+loginForm.addEventListener("submit", (event) => {
+
+  event.preventDefault();
+
+
+
+  const member = {
+
+    parentName: document.getElementById("parentName").value.trim(),
+
+    childName: document.getElementById("childName").value.trim(),
+
+    email: document.getElementById("email").value.trim(),
+
+    interest: document.getElementById("interest").value,
+
+  };
+
+
+
+  localStorage.setItem(storageKey, JSON.stringify(member));
+
+  loginStatus.textContent = "Saved. Opening your family member view now.";
+
+  loadMember();
+
+
+
+  window.setTimeout(() => {
+
+    setModal(loginModal, false);
+
+    loginStatus.textContent = "";
+
+    loginForm.reset();
+
+  }, 650);
+
+});
+
+
+
+// ⭐ FIXED: Added an if-statement here so it won't crash if logoutBtn doesn't exist in HTML
+
+if (logoutBtn) {
+
+  logoutBtn.addEventListener("click", () => {
+
+    localStorage.removeItem(storageKey);
+
+    loadMember();
+
+  });
+
+}
+
+
+
+// Tab Switching logic now runs seamlessly!
+
+tabs.forEach((tab) => {
+
+  tab.addEventListener("click", () => {
+
+    tabs.forEach((item) => item.classList.remove("active"));
+
+    panels.forEach((panel) => panel.classList.remove("active"));
+
+    tab.classList.add("active");
+
+    
+
+    const targetPanel = document.getElementById(tab.dataset.tab);
+
+    if (targetPanel) {
+
+      targetPanel.classList.add("active");
+
+    }
+
+  });
+
+});
+
+
+
+window.addEventListener("scroll", () => {
+
+  if (window.scrollY > 520) {
+
+    referralLaunch.classList.add("visible");
+
+  } else {
+
+    referralLaunch.classList.remove("visible");
+
+  }
+
+});
+
+
+
+openReferral.addEventListener("click", () => {
+
+  setModal(referralModal, true);
+
+});
+
+
+
+referralForm.addEventListener("submit", (event) => {
+
+  event.preventDefault();
+
+  referralStatus.textContent = "Referral submitted. You can replace this with a real integration later.";
+
+  window.setTimeout(() => {
+
+    referralStatus.textContent = "";
+
+    referralForm.reset();
+
+    setModal(referralModal, false);
+
+  }, 900);
+
+});
+
+
+
+loadMember();
+
+showSlide(0, true);
+
+restartSlides();
+    </script>
+  </body>
+</html>
